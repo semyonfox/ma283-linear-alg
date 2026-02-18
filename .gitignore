@@ -1,0 +1,54 @@
+# Compiled objects
+*.o
+*.a
+*.so
+*.dylib
+
+# Executable
+rail_analysis
+test_matrix
+test_rail_network
+*.exe
+
+# Build directories
+build/
+cmake-build-debug/
+cmake-build-release/
+.idea/
+
+# IDE files
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile.orig
+
+# Temporary files
+*.tmp
+*.bak
+.gdb_history
+
+# Results (generated at runtime - comment out if you want to track)
+# results/*.json
+# results/*.csv
+# results/*.txt
+
+# Large data files (optional)
+# data/*.json
+# data/overpass_raw.json
+
+# Python cache (if using scripts)
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+
+# local git worktrees
+.worktrees/
+.serena/
