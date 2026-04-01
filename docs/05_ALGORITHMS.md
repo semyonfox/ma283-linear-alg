@@ -18,18 +18,18 @@ rank = 0
 for column c in 0..cols:
     // Find pivot (largest element in column c, rows r..rows)
     pivot_row = argmax(|A[r:, c]|)
-    
+
     if A[pivot_row, c] ≈ 0:
         continue  // Column has no pivot
-    
+
     // Swap rows r and pivot_row
     swap_rows(r, pivot_row)
-    
+
     // Eliminate all entries below pivot
     for row i in (r+1)..rows:
         factor = A[i, c] / A[r, c]
         A[i, :] -= factor * A[r, :]
-    
+
     rank += 1
     r += 1
 
@@ -74,10 +74,10 @@ for iteration = 1..max_iterations:
     y = A * x              // Multiply by matrix
     λ = ||y||              // Compute norm (eigenvalue estimate)
     x_new = y / λ          // Normalize
-    
+
     if ||x_new - x|| < tolerance:
         return λ           // Converged
-    
+
     x = x_new
 
 return λ
@@ -106,6 +106,7 @@ A^k·x ≈ λ₁^k·v₁  (dominant mode grows fastest)
 ### Example
 
 For matrix:
+
 ```
 A = [4  1]
     [1  3]
@@ -115,7 +116,7 @@ Iteration 0: x = (0.707, 0.707)
 Iteration 1: A·x = (3.536, 2.828), y = (0.894, 0.447), λ ≈ 4.24
 Iteration 2: A·y ≈ (4.24, ...), λ ≈ 4.236 ← converged!
 
-**True eigenvalue:** λ₁ = (7 + √13)/2 ≈ 4.236 ✓
+**True eigenvalue:** λ₁ = (7 + √13)/2 ≈ 4.236
 
 ### In Code
 
@@ -181,9 +182,9 @@ Matrix L = degree - adjacency;
 int r = L.rank();
 
 if (r == n - 1) {
-    cout << "✓ Network is connected\n";
+    cout << "Network is connected\n";
 } else {
-    cout << "✗ Network has isolated components\n";
+    cout << "Network has isolated components\n";
 }
 ```
 
@@ -196,6 +197,7 @@ if (r == n - 1) {
 **Purpose:** Measure station importance via eigenvector components
 
 **Definition:** For largest eigenvector v of A:
+
 ```
 centrality[i] = |v[i]| / max(v)
 ```
@@ -219,6 +221,7 @@ sort stations by centrality (descending)
 ```
 
 **Expected results:**
+
 - Dublin Heuston: ~1.0 (hub)
 - Cork Kent: ~0.9 (major hub)
 - Galway Ceannt: ~0.8 (regional hub)
@@ -237,9 +240,9 @@ for each station i:
     A_removed = A with row/col i deleted
     L_removed = D_removed - A_removed
     r_removed = rank(L_removed)
-    
+
     Δ_rank[i] = r[original] - r_removed
-    
+
     if r_removed < n-2:
         station i is CRITICAL
 
@@ -283,7 +286,7 @@ vector<double> normalize(vector<double> v) {
     double norm = 0;
     for (double x : v) norm += x*x;
     norm = sqrt(norm);
-    
+
     for (double& x : v) x /= norm;
     return v;
 }
@@ -307,12 +310,12 @@ if (error < tolerance) {
 
 ## Performance Considerations
 
-| Algorithm | Complexity | Time (120×120) |
-|-----------|-----------|----------------|
-| Gaussian elimination | O(n³) | ~2 ms |
-| Power iteration (30 iter) | O(k·n²) | ~50 ms |
-| Matrix multiply | O(n³) | ~2 ms |
-| Full eigenvalue decomposition | O(n³) | ~10-50 ms |
+| Algorithm                     | Complexity | Time (120×120) |
+| ----------------------------- | ---------- | -------------- |
+| Gaussian elimination          | O(n³)      | ~2 ms          |
+| Power iteration (30 iter)     | O(k·n²)    | ~50 ms         |
+| Matrix multiply               | O(n³)      | ~2 ms          |
+| Full eigenvalue decomposition | O(n³)      | ~10-50 ms      |
 
 **For n=120: All algorithms complete in < 1 second.**
 

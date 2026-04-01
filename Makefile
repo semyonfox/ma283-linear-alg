@@ -15,13 +15,17 @@ RESULTS_DIR = results
 # Target
 TARGET = $(BUILD_DIR)/rail_analysis
 TEST_TARGET = $(BUILD_DIR)/test_matrix
+TEST_RAIL_TARGET = $(BUILD_DIR)/test_rail_network
 
 # Source files
-SOURCES = $(SRC_DIR)/Matrix.cpp $(SRC_DIR)/RailNetwork.cpp $(SRC_DIR)/main.cpp
+SOURCES = $(SRC_DIR)/Matrix.cpp $(SRC_DIR)/RailNetwork.cpp $(SRC_DIR)/Analysis.cpp $(SRC_DIR)/IO.cpp $(SRC_DIR)/Outputs.cpp $(SRC_DIR)/main.cpp
 OBJECTS = $(SOURCES:%.cpp=$(BUILD_DIR)/%.o)
 
 TEST_SOURCES = $(TEST_DIR)/test_matrix.cpp $(SRC_DIR)/Matrix.cpp
 TEST_OBJECTS = $(TEST_SOURCES:%.cpp=$(BUILD_DIR)/%.o)
+
+TEST_RAIL_SOURCES = $(TEST_DIR)/test_rail_network.cpp $(SRC_DIR)/Matrix.cpp $(SRC_DIR)/RailNetwork.cpp
+TEST_RAIL_OBJECTS = $(TEST_RAIL_SOURCES:%.cpp=$(BUILD_DIR)/%.o)
 
 # Default target
 all: setup $(TARGET)
@@ -31,13 +35,13 @@ setup:
 	@mkdir -p $(BUILD_DIR)/$(SRC_DIR)
 	@mkdir -p $(BUILD_DIR)/$(TEST_DIR)
 	@mkdir -p $(RESULTS_DIR)
-	@echo "✓ Setup complete"
+	@echo "Setup complete"
 
 # Main executable
 $(TARGET): $(OBJECTS)
 	@echo "Linking $@..."
 	@$(CXX) $(CXXFLAGS) $^ -o $@
-	@echo "✓ Build complete: $@"
+	@echo "Build complete: $@"
 
 # Object files
 $(BUILD_DIR)/%.o: %.cpp
@@ -46,11 +50,15 @@ $(BUILD_DIR)/%.o: %.cpp
 	@$(CXX) $(CXXFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
 
 # Test executable
-test: setup $(TEST_TARGET)
-	@echo "✓ Test build complete: $(TEST_TARGET)"
+test: setup $(TEST_TARGET) $(TEST_RAIL_TARGET)
+	@echo "Test builds complete: $(TEST_TARGET), $(TEST_RAIL_TARGET)"
 
 $(TEST_TARGET): $(TEST_OBJECTS)
 	@echo "Linking test executable..."
+	@$(CXX) $(CXXFLAGS) $^ -o $@
+
+$(TEST_RAIL_TARGET): $(TEST_RAIL_OBJECTS)
+	@echo "Linking rail test executable..."
 	@$(CXX) $(CXXFLAGS) $^ -o $@
 
 # Run the main program
@@ -63,23 +71,26 @@ run_tests: $(TEST_TARGET)
 	@echo "Running unit tests..."
 	@$(TEST_TARGET)
 
+plot:
+	@python3 scripts/plot_results.py
+
 # Clean build artifacts
 clean:
 	@echo "Cleaning build artifacts..."
 	@rm -rf $(BUILD_DIR)
-	@rm -f $(TARGET) $(TEST_TARGET)
-	@echo "✓ Clean complete"
+	@rm -f $(TARGET) $(TEST_TARGET) $(TEST_RAIL_TARGET)
+	@echo "Clean complete"
 
 # Clean everything including results
 clean_all: clean
 	@echo "Removing results..."
 	@rm -rf $(RESULTS_DIR)/*
-	@echo "✓ Full clean complete"
+	@echo "Full clean complete"
 
 # Debug build
 debug: CXXFLAGS = $(DEBUG_FLAGS)
 debug: clean $(TARGET)
-	@echo "✓ Debug build complete"
+	@echo "Debug build complete"
 
 # Verbose build (shows all commands)
 verbose: clean
@@ -90,7 +101,7 @@ verbose: clean
 	done
 	@echo "Linking..."
 	@$(CXX) $(CXXFLAGS) $(BUILD_DIR)/*.o -o $(TARGET)
-	@echo "✓ Build complete"
+	@echo "Build complete"
 
 # Static analysis
 check:
@@ -110,6 +121,7 @@ help:
 	@echo "  test             - Build unit tests"
 	@echo "  run              - Build and run main program"
 	@echo "  run_tests        - Build and run tests"
+	@echo "  plot             - Generate plots from latest results"
 	@echo "  debug            - Build with debugging symbols"
 	@echo "  check            - Run static analysis"
 	@echo "  help             - Show this help message"
@@ -119,4 +131,4 @@ help:
 	@echo "  make test && make run_tests - Test the Matrix class"
 	@echo "  make run              - Run full analysis"
 
-.PHONY: all setup clean clean_all test run run_tests debug verbose check help
+.PHONY: all setup clean clean_all test run run_tests plot debug verbose check help

@@ -41,7 +41,7 @@ make
 # g++ -std=c++17 -O2 ... compiling src/Matrix.cpp
 # g++ -std=c++17 -O2 ... compiling src/RailNetwork.cpp
 # g++ -std=c++17 -O2 ... linking rail_analysis
-# ✓ Build complete
+# Build complete
 ```
 
 ---
@@ -61,17 +61,17 @@ make test
 # Matrix A (2 x 2):
 #        4       1
 #        1       3
-# 
+#
 # Test 2: Matrix Multiplication (A * A)
 # A² (2 x 2):
 #       17       7
 #        7      10
-# 
+#
 # Test 3: Rank Computation
-# Rank of B: 1 (expected: 1) ✓
+# Rank of B: 1 (expected: 1)
 #
 # Test 4: Power Iteration
-# Power iteration converged in 8 iterations. λ = 4.23607 ✓
+# Power iteration converged in 8 iterations. λ = 4.23607
 ```
 
 ---
@@ -82,8 +82,8 @@ make test
 # View docs
 ls docs/
 
-# Read the full specification
-cat docs/01_PROJECT_SPEC.md | less
+# Read the current specification
+cat PROJECT_SPEC.md | less
 
 # View implementation skeleton
 cat docs/03_CPP_IMPLEMENTATION.md | less
@@ -139,11 +139,11 @@ ls -la build/
 
 ## Next Steps
 
-1. ✅ You've built the Matrix class
-2. ✅ You've verified eigenvalue algorithms work
-3. ⏭️ **Next:** Get real data from Overpass API (see [04_DATA_SOURCES.md](04_DATA_SOURCES.md))
-4. ⏭️ Load data and run spectral analysis
-5. ⏭️ Generate results and write report
+1. Matrix class builds.
+2. Eigenvalue routines run on small tests.
+3. Next: get data (see [04_DATA_SOURCES.md](04_DATA_SOURCES.md)).
+4. Load data and run spectral analysis.
+5. Generate results and write report.
 
 ---
 
@@ -158,4 +158,4 @@ ls -la build/
 
 **Total time: ~30 minutes to verify everything works.**
 
-Next read: [01_PROJECT_SPEC.md](01_PROJECT_SPEC.md) for full context.
+Next read: `PROJECT_SPEC.md` for full context.

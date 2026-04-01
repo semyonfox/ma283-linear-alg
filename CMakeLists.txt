@@ -18,6 +18,9 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 add_executable(rail_analysis
     src/Matrix.cpp
     src/RailNetwork.cpp
+    src/Analysis.cpp
+    src/IO.cpp
+    src/Outputs.cpp
     src/main.cpp
 )
 

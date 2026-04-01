@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Linear Algebra Study of an Irish Rail Network}
+\author{MA283 Project}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+\section{What this project is about}
+
+The goal was to use ideas from MA283 on a real network.
+I treated stations as points (vertices) and rail links as connections (edges), then used matrix methods to answer:
+
+\begin{itemize}
+  \item how connected is the network,
+  \item are there any isolated stations in the observed data,
+  \item and what changes if important links are removed.
+\end{itemize}
+
+\section{Matrices used}
+
+For a graph with $n$ stations:
+
+\begin{itemize}
+  \item $A$ is the adjacency matrix,
+  \item $D$ is the degree matrix,
+  \item $L=D-A$ is the Laplacian matrix.
+\end{itemize}
+
+The main quantities used were:
+
+\begin{itemize}
+  \item $\mathrm{rank}(L)$,
+  \item number of components $c=n-\mathrm{rank}(L)$,
+  \item number of isolated stations,
+  \item cycle count indicator $\beta = m-n+c$,
+  \item $\lambda_2(L)$ (algebraic connectivity).
+\end{itemize}
+
+Interpretation:
+
+\begin{itemize}
+  \item if $\lambda_2(L)>0$, the graph is connected,
+  \item if $\lambda_2(L)=0$, the graph is not fully connected.
+\end{itemize}
+
+\subsection*{Small worked example (to show the method)}
+
+Take a path of three stations: $1-2-3$. Then
+
+\[
+A=\begin{bmatrix}
+0 & 1 & 0\\
+1 & 0 & 1\\
+0 & 1 & 0
+\end{bmatrix},
+\quad
+D=\begin{bmatrix}
+1 & 0 & 0\\
+0 & 2 & 0\\
+0 & 0 & 1
+\end{bmatrix},
+\quad
+L=D-A=\begin{bmatrix}
+1 & -1 & 0\\
+-1 & 2 & -1\\
+0 & -1 & 1
+\end{bmatrix}.
+\]
+
+For this graph, $\mathrm{rank}(L)=2$, so $c=3-2=1$: it is connected.
+Also $m=2$, $n=3$, $c=1$, so $\beta=m-n+c=0$, which matches the fact that a path has no loop.
+This is the same logic used on the full Irish Rail datasets.
+
+\section{Data used}
+
+I used three versions of data:
+
+\begin{enumerate}
+  \item a proximity model from station coordinates,
+  \item a raw service model from scraped train movement data,
+  \item a cleaned service model where messy station variants were merged.
+\end{enumerate}
+
+The cleaned model was important because the raw data had naming/code inconsistencies.
+
+\section{Main results}
+
+\subsection{Proximity model}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Dataset & Stations & Edges & Isolated & Components & $\lambda_2(L)$ \\
+    \midrule
+    all stations & 167 & 306 & 12 & 15 & 0.000000 \\
+    DART core & 26 & 52 & 0 & 1 & 0.025599 \\
+    non-DART & 141 & 254 & 12 & 15 & 0.000000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Results from the proximity-based graph.}
+\end{table}
+
+In this model, the DART subset is connected, but the full graph is not.
+
+Why this matters mathematically:
+\begin{itemize}
+  \item DART has $c=1$ and $\lambda_2(L)>0$, so both checks agree it is connected.
+  \item The full graph has $c=15$ and $\lambda_2(L)=0$, so both checks agree it is disconnected.
+\end{itemize}
+
+\subsection{Cleaned service model and simple scenario}
+
+I then used the cleaned service graph and tested one scenario:
+remove the top 10\% highest-weight links.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Case & Stations & Edges & Isolated & Components & $\lambda_2(L)$ \\
+    \midrule
+    baseline & 161 & 162 & 5 & 6 & 0.000000 \\
+    remove top 10\% links & 161 & 146 & 18 & 22 & 0.000000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Cleaned service graph before and after edge removal.}
+\end{table}
+
+This gives a clear result: removing key links increases fragmentation.
+
+In plain terms, this is exactly what I would expect from the formulas:
+if important edges are removed, rank drops, the component count rises, and isolated stations appear more often.
+
+\subsection{Stations still isolated in cleaned service data}
+
+The remaining isolated stations were:
+\begin{quote}
+Ballycullane, Bridgetown, Campile, Dunmurray, Wellingtonbridge.
+\end{quote}
+
+In the current observation window, these had no mapped movement entries.
+
+\section{Fiedler split}
+
+I also computed a Fiedler vector and exported a simple two-way split of stations.
+This is saved in \texttt{results/clusters.csv}.
+
+I used the sign of each Fiedler entry to split stations into two groups.
+This is a standard first partition and gives a concrete output from eigenvectors, not just eigenvalues.
+
+\section{Visual outputs}
+
+Two figures were exported:
+
+\begin{itemize}
+  \item \texttt{results/service\_graph\_clean.png}
+  \item \texttt{results/analysis\_comparison.png}
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.82\textwidth]{results/analysis_comparison.png}
+  \caption{Comparison of components and isolated stations across data choices.}
+\end{figure}
+
+\section{Conclusion}
+
+This project shows that core linear algebra tools from MA283 can describe network structure in a practical way.
+The key practical lesson was that data cleaning changes conclusions: the raw service graph looked far more disconnected than the cleaned one.
+Even after cleaning, the observed network was not fully connected in this data window, and the scenario test showed that removing busy links can quickly increase fragmentation.
+
+Overall, the main thing I learned is that the matrix definitions are not abstract extras: they directly control what we can prove.
+Using $L=D-A$, rank, and $\lambda_2$ gave consistent evidence for connectivity claims, while $m-n+c$ gave a quick check for loops.
+
+\end{document}
