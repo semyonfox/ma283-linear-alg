@@ -1,13 +1,7 @@
 #!/usr/bin/env python3
-"""
-Plot analysis results from CSV outputs.
-Generates connectivity comparison, scenario impact, and Fiedler distribution figures.
-"""
+"""Generate analysis plots from CSV outputs."""
 
 from pathlib import Path
-import sys
-
-# Use non-interactive backend to avoid display issues
 import matplotlib
 
 matplotlib.use("Agg")
@@ -19,7 +13,7 @@ CLUSTERS = RESULTS / "clusters.csv"
 
 
 def ensure_inputs() -> None:
-    """Verify required CSV files exist."""
+    """Check that CSV files exist."""
     if not METRICS.exists():
         raise FileNotFoundError(f"missing metrics file: {METRICS}")
     if not CLUSTERS.exists():
@@ -27,10 +21,7 @@ def ensure_inputs() -> None:
 
 
 def plot_connectivity(metrics_df) -> None:
-    """Plot connectivity comparison across datasets."""
-    import matplotlib.pyplot as plt
-    import numpy as np
-
+    """Plot components, isolated stations, and lambda2 across datasets."""
     datasets = metrics_df["dataset"].tolist()
     components = metrics_df["components"].tolist()
     isolated = metrics_df["isolated_stations"].tolist()
@@ -38,15 +29,13 @@ def plot_connectivity(metrics_df) -> None:
 
     fig, axes = plt.subplots(1, 3, figsize=(14, 5))
 
-    # Components bar chart
     axes[0].bar(range(len(datasets)), components, color="steelblue", alpha=0.7)
-    axes[0].set_title("Number of Components", fontsize=12, fontweight="bold")
+    axes[0].set_title("Components", fontsize=12, fontweight="bold")
     axes[0].set_ylabel("Count")
     axes[0].set_xticks(range(len(datasets)))
     axes[0].set_xticklabels(datasets, rotation=45, ha="right", fontsize=9)
     axes[0].grid(axis="y", alpha=0.3)
 
-    # Isolated stations bar chart
     axes[1].bar(range(len(datasets)), isolated, color="coral", alpha=0.7)
     axes[1].set_title("Isolated Stations", fontsize=12, fontweight="bold")
     axes[1].set_ylabel("Count")
@@ -54,10 +43,11 @@ def plot_connectivity(metrics_df) -> None:
     axes[1].set_xticklabels(datasets, rotation=45, ha="right", fontsize=9)
     axes[1].grid(axis="y", alpha=0.3)
 
-    # Lambda2 bar chart (algebraic connectivity)
     axes[2].bar(range(len(datasets)), lambda2, color="lightgreen", alpha=0.7)
-    axes[2].set_title("Algebraic Connectivity (λ₂)", fontsize=12, fontweight="bold")
-    axes[2].set_ylabel("λ₂ Value")
+    axes[2].set_title(
+        "Algebraic Connectivity (lambda2)", fontsize=12, fontweight="bold"
+    )
+    axes[2].set_ylabel("lambda2 Value")
     axes[2].set_xticks(range(len(datasets)))
     axes[2].set_xticklabels(datasets, rotation=45, ha="right", fontsize=9)
     axes[2].grid(axis="y", alpha=0.3)
@@ -68,7 +58,7 @@ def plot_connectivity(metrics_df) -> None:
         RESULTS / "fig_connectivity_comparison.png", dpi=180, bbox_inches="tight"
     )
     plt.close()
-    print("✓ Generated fig_connectivity_comparison.png")
+    print("Generated fig_connectivity_comparison.png")
 
 
 def plot_scenario_impact(metrics_df) -> None:
