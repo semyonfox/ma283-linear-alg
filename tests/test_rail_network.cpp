@@ -1,4 +1,5 @@
 #include "RailNetwork.hpp"
+#include "Analysis.hpp"
 
 #include <cassert>
 #include <cstdio>
@@ -46,11 +47,42 @@ void testLoadStationsAndBuildProximityNetwork() {
     std::remove(stationsPath.c_str());
 }
 
+void testComponentAnalysisOnDisconnectedGraph() {
+    std::vector<Station> stations = {
+        {1, "A", 53.0, -8.0, "mainline"},
+        {2, "B", 53.1, -8.1, "mainline"},
+        {3, "C", 53.2, -8.2, "mainline"},
+        {4, "D", 53.3, -8.3, "mainline"},
+    };
+
+    std::vector<Edge> edges = {
+        {1, 2, 1.0},
+        {3, 4, 1.0},
+    };
+
+    IrelandRail rail;
+    rail.loadStations(stations);
+    rail.loadEdges(edges);
+    rail.buildAdjacencyMatrix();
+    rail.buildLaplacian();
+
+    const auto components = analyzeComponents("toy", rail, 7);
+    assert(components.size() == 2);
+    for (const auto& c : components) {
+        assert(c.removalPercent == 7);
+        assert(c.stations == 2);
+        assert(c.edges == 1);
+        assert(c.components == 1);
+        assert(c.lambda2Lap > 0.0);
+    }
+}
+
 } // namespace
 
 int main() {
     std::cout << "=== Testing Rail Network ===\n";
     testLoadStationsAndBuildProximityNetwork();
+    testComponentAnalysisOnDisconnectedGraph();
     std::cout << "All rail network tests passed.\n";
     return 0;
 }

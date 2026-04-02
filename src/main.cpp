@@ -44,19 +44,45 @@ int main(int argc, char** argv) {
             baseline.loadEdgesFromCSV(edgesPath);
             baseline.buildAdjacencyMatrix();
             baseline.buildLaplacian();
-            metrics.push_back(analyzeRail("baseline", baseline));
+            DatasetMetrics baselineMetrics = analyzeRail("baseline", baseline);
+            baselineMetrics.removalPercent = 0;
+            metrics.push_back(baselineMetrics);
 
-            // Scenario: remove top 10% of highest-confidence edges
-            std::vector<Edge> scenarioEdges = baseline.getEdges();
-            const int removeCount = std::max(1, static_cast<int>(scenarioEdges.size() / 10));
-            scenarioEdges = removeTopWeightedEdges(scenarioEdges, removeCount);
+            // component metrics are tracked separately so we can compare
+            // "global graph" behaviour with "inside each connected cluster"
+            std::vector<DatasetMetrics> componentMetrics = analyzeComponents("baseline", baseline, 0);
 
-            IrelandRail scenario;
-            scenario.loadStationsFromCSV(stationsPath);
-            scenario.loadEdges(scenarioEdges);
-            scenario.buildAdjacencyMatrix();
-            scenario.buildLaplacian();
-            metrics.push_back(analyzeRail("scenario_10pct_removed", scenario));
+            // scenario sweep: remove top k% of highest-confidence edges (1% to 50%)
+            // this gives a full fragility curve instead of a single before/after point
+            const std::vector<Edge> baselineEdges = baseline.getEdges();
+            for (int percent = 1; percent <= 50; ++percent) {
+                const int removeCount = std::max(1, static_cast<int>(baselineEdges.size() * percent / 100.0));
+                std::vector<Edge> scenarioEdges = removeTopWeightedEdges(baselineEdges, removeCount);
+
+                IrelandRail scenario;
+                scenario.loadStationsFromCSV(stationsPath);
+                scenario.loadEdges(scenarioEdges);
+                scenario.buildAdjacencyMatrix();
+                scenario.buildLaplacian();
+
+                DatasetMetrics scenarioMetrics = analyzeRail(
+                    "scenario_" + std::to_string(percent) + "pct_removed",
+                    scenario
+                );
+                scenarioMetrics.removalPercent = percent;
+                metrics.push_back(scenarioMetrics);
+
+                auto scenarioComponents = analyzeComponents(
+                    "scenario_" + std::to_string(percent) + "pct_removed",
+                    scenario,
+                    percent
+                );
+                componentMetrics.insert(
+                    componentMetrics.end(),
+                    scenarioComponents.begin(),
+                    scenarioComponents.end()
+                );
+            }
 
             for (const auto& metric : metrics) {
                 printMetrics(metric);
@@ -64,8 +90,10 @@ int main(int argc, char** argv) {
 
             writeClustersCsv("results/clusters.csv", "baseline", baseline);
             writeMetricsCsv("results/metrics.csv", metrics);
+            writeComponentMetricsCsv("results/component_metrics.csv", componentMetrics);
             std::cout << "Wrote cluster assignments to results/clusters.csv\n";
             std::cout << "Wrote dataset comparison metrics to results/metrics.csv\n";
+            std::cout << "Wrote per-component metrics to results/component_metrics.csv\n";
             return 0;
         }
 

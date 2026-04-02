@@ -9,6 +9,8 @@
 \usepackage{hyperref}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
 
 \geometry{margin=1in}
 
@@ -22,274 +24,352 @@
 }
 
 \title{Spectral Graph Analysis of the Irish Rail Network}
-\author{MA283 Project: Linear Algebra in Practice}
+\author{MA283 Project Submission}
 \date{April 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This project applies spectral graph theory to real-world data: the Irish railway network. We compute eigenvalues and eigenvectors of the Laplacian matrix to answer structural questions: how many disconnected regions exist? How fragile is the network? Where are natural clusters of stations? The mathematics from MA283 reveals concrete insights into network topology and robustness.
+This project applies spectral graph theory to the Irish rail network using real topology data. The key result is that the network splits into 12 disconnected components, and removing just 10\% of high-impact links increases this to 25 components. The work combines MA283 linear algebra with practical software engineering in C++, backed by continuously scraped and archived rail data.
 \end{abstract}
 
-\section{Motivation: From Matrix Algebra to Real Networks}
+\section{Why I Chose This Project}
 
-In MA283, we learn that eigenvalues and eigenvectors reveal hidden structure in matrices. This project demonstrates why that matters. 
+I commute on Irish Rail every day, so this topic is personal as well as mathematical. One section that constantly stands out in practice is the single-track segment from Athenry to Galway. In my separate data collection project, this corridor appears as a major bottleneck, and in the wider network context it behaves like one of the most limiting sections in Ireland.
 
-Consider a network: stations are vertices, rail links are edges. We encode this as:
+That is why this project interested me: I wanted to see whether the linear algebra from lectures could explain what commuters feel in real life. I also enjoyed using this project as a bridge between maths and computer science: learning spectral graph theory for fun, and learning C++ while building something I care about.
+
+\section{Mathematics in Plain Terms}
+
+For a rail graph:
 \begin{itemize}
-  \item $A$ = adjacency matrix (which stations connect to which)
-  \item $D$ = degree matrix (how many connections each station has)
-  \item $L = D - A$ = Laplacian matrix
+  \item stations are vertices
+  \item rail links are edges
 \end{itemize}
 
-The key insight: the spectrum (eigenvalues) of $L$ encodes the graph's connectivity structure. From a handful of numbers—the eigenvalues—we can deduce whether the network is connected, how many pieces it breaks into, and where to cut to minimize disruption.
-
-\section{Mathematical Framework}
-
-\subsection{Laplacian Eigenvalues}
-
-For a graph with adjacency matrix $A$ and degree matrix $D$, the Laplacian is $L = D - A$.
-
-Key facts about the spectrum of $L$ (ordered: $\lambda_1 \le \lambda_2 \le \cdots \le \lambda_n$):
-
-\begin{enumerate}
-  \item $\lambda_1 = 0$ always (proof: $L$ has row sums zero)
-  \item $\lambda_2 \ge 0$ is the \textbf{algebraic connectivity}
-  \begin{itemize}
-    \item If $\lambda_2 = 0$, the graph is disconnected
-    \item If $\lambda_2 > 0$, the graph is connected
-    \item Larger $\lambda_2$ means the graph is harder to disconnect
-  \end{itemize}
-  \item Number of components = number of zero eigenvalues = $n - \text{rank}(L)$
-  \item The Fiedler vector (eigenvector for $\lambda_2$) partitions the graph into two natural clusters
-\end{enumerate}
-
-\subsection{Structural Formulas}
-
-From the theory, we extract three key metrics:
-
+We construct:
 \begin{itemize}
-  \item \textbf{Components:} $c = n - \text{rank}(L)$ where $n$ = number of vertices
-  \item \textbf{Cycle rank:} $\beta = m - n + c$ where $m$ = number of edges
-    \begin{itemize}
-      \item Counts independent loops in the graph
-      \item Tree (no loops): $\beta = 0$
-      \item One extra edge: $\beta = 1$, etc.
-    \end{itemize}
-  \item \textbf{Algebraic connectivity:} $\lambda_2(L)$ (second eigenvalue)
+  \item $A$: adjacency matrix
+  \item $D$: degree matrix
+  \item $L = D - A$: graph Laplacian
 \end{itemize}
 
-\section{Data: Irish Rail Topology}
+The useful part is that the eigenvalues of $L$ answer connectivity questions directly:
+\begin{itemize}
+  \item $\lambda_1(L)=0$ always
+  \item $\lambda_2(L)$ tells us if the graph is globally connected
+  \item if $\lambda_2(L)=0$, the network is disconnected
+\end{itemize}
 
-We use verified Irish railway topology from OpenStreetMap geometry and train movement data.
+Two formulas were especially satisfying because they turn intuition into exact answers:
+\begin{itemize}
+  \item components: $c = n - \text{rank}(L)$
+  \item cycle rank: $\beta = m - n + c$
+\end{itemize}
 
-\subsection{Data Sources}
+This was the fun part for me: taking lecture theory and getting concrete answers about a real network I use every week.
 
-\begin{enumerate}
-  \item \textbf{Stations:} 167 verified station locations with lat/lon coordinates
-  \item \textbf{Edges:} 210 verified rail links
-  \item \textbf{Confidence scores:} Each edge has a composite score (0.0--1.0) combining:
-    \begin{itemize}
-      \item Geometry confidence (75\%): verified against OSM rail segments
-      \item Coverage confidence (25\%): supported by observed train movement data
-    \end{itemize}
-  \item \textbf{Validation:} All edges cross-checked against two independent sources
-\end{enumerate}
+\section{Data Collection, Scraping, and Archival}
 
-Data quality matters significantly. Early datasets had phantom edges (76 km between adjacent Dublin stations); using verified topology corrects this.
-
-\subsection{Data Repository Reference}
-
-The data pipeline for collecting and validating this topology is maintained in a separate project:
-
+The input data for this project comes from my companion pipeline:
 \begin{quote}
-  \textbf{Repository:} \texttt{github.com/seymondavis/irish-rail-nabber}
-  
-  A containerized service that runs 24/7, polling Irish Rail APIs to collect train movements and movement data. It builds and maintains the verified network topology by:
-  \begin{enumerate}
-    \item Extracting geographic information from OSM rail network segments
-    \item Recording observed train movements as edges are traversed
-    \item Computing confidence scores by blending geometry verification and traffic data
-    \item Exporting datasets at different confidence thresholds
-  \end{enumerate}
-  
-  The Irish Rail Nabber repository is the authoritative source for the topology we use. To verify data quality or explore alternative thresholds, see its documentation.
+\texttt{/home/semyon/code/personal/irish-rail-nabber}
+\\
+GitHub: \url{https://github.com/semyonfox/irish-rail-nabber}
 \end{quote}
 
-\section{Results}
+That system runs continuously and archives rail data for later analysis.
 
-\subsection{Baseline: Full Network}
-
-With all 210 edges and 167 stations:
-
-\begin{table}[h]
-  \centering
-  \begin{tabular}{lr}
-    \toprule
-    Metric & Value \\
-    \midrule
-    Stations & 167 \\
-    Edges & 210 \\
-    Isolated stations & 9 \\
-    Connected components & 12 \\
-    $\lambda_2(L)$ & 0.000 \\
-    Cycle rank $\beta$ & 55 \\
-    Leading eigenvalue $\lambda_1(A)$ & 4.717 \\
-    \bottomrule
-  \end{tabular}
-  \caption{Baseline Irish rail network statistics.}
-\end{table}
-
-\textbf{Key finding:} $\lambda_2(L) = 0$ mathematically confirms the network is disconnected.
-
-The 12 components reflect geographic reality:
+\subsection{Pipeline Summary}
 \begin{itemize}
-  \item Dublin and northeastern branches
-  \item Belfast (separate region)
-  \item Cork and southern branches
-  \item Several isolated rural branches
+  \item Containerized collector polls Irish Rail APIs (high frequency snapshots).
+  \item Data is stored in TimescaleDB/PostgreSQL for long-term history.
+  \item Topology is validated against OpenStreetMap geometry.
+  \item Observed train movements are used as a second validation signal.
+  \item Final edge confidence scores blend geometry (75\%) and movement coverage (25\%).
 \end{itemize}
 
-The cycle rank $\beta = 55$ means there are 55 independent loops across the network, indicating internal redundancy within regional clusters.
+This archival approach means I can revisit the same corridor and bottleneck questions with more history in the future, not just a one-off scrape.
 
-\subsection{Robustness: Scenario Analysis}
+\subsection{Dataset Used in This Submission}
+\begin{itemize}
+  \item \texttt{data/stations.csv}: 167 stations
+  \item \texttt{data/edges.csv}: 210 validated links with confidence weights
+\end{itemize}
 
-\textbf{Question:} What happens if we remove the 21 highest-confidence edges (top 10\% by connectivity score)?
+\subsection{Data Quality Limits and Possible Skew}
 
-\begin{table}[h]
+This network is a translation layer, not ground truth directly from infrastructure diagrams. It is inferred from Irish Rail API movement records and mapped topology in Irish Rail Nabber, then converted into graph edges.
+
+That means the data can still be skewed or incomplete:
+\begin{itemize}
+  \item missing movement observations can understate true operational links
+  \item timetable or feed quirks can overstate transient links
+  \item translating operational records into static graph edges can lose direction/time effects
+\end{itemize}
+
+So the spectral results are best read as strong structural evidence, not perfect physical truth.
+
+\section{Data Samples}
+
+\subsection{Station Sample (from \texttt{stations.csv})}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{rlll}
+    \toprule
+    id & name & lat & lon \\
+    \midrule
+    1 & Belfast & 54.6123 & -5.91744 \\
+    2 & Lisburn & 54.5140 & -6.04327 \\
+    3 & Lurgan & 54.4672 & -6.33547 \\
+    4 & Portadown & 54.4295 & -6.43868 \\
+    \bottomrule
+  \end{tabular}
+  \caption{First rows from station dataset.}
+\end{table}
+
+\subsection{Edge Sample (from \texttt{edges.csv})}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{rrr}
+    \toprule
+    src & dst & weight \\
+    \midrule
+    71 & 80 & 0.559 \\
+    71 & 84 & 0.540 \\
+    110 & 104 & 0.790 \\
+    126 & 133 & 0.788 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Sample validated edges and confidence weights.}
+\end{table}
+
+\section{Core Results}
+
+\subsection{Numerical Metrics (Baseline vs 10\% Removal)}
+
+\begin{table}[H]
   \centering
   \begin{tabular}{lrr}
     \toprule
-    Metric & Baseline & After Removal \\
+    Metric & Baseline & 10\% Critical Edges Removed \\
     \midrule
+    Stations & 167 & 167 \\
     Edges & 210 & 189 \\
     Isolated stations & 9 & 12 \\
-    Connected components & 12 & 25 \\
+    Components & 12 & 25 \\
     Cycle rank $\beta$ & 55 & 47 \\
+    $\lambda_1(A)$ & 4.716821 & 4.488278 \\
+    $\lambda_2(L)$ & 0.000000 & 0.000000 \\
     \bottomrule
   \end{tabular}
-  \caption{Effect of removing top 10\% of critical edges.}
+  \caption{Results from \texttt{results/metrics.csv}.}
 \end{table}
 
-\textbf{Conclusion:} Removing just 21 edges causes fragmentation to more than double (12 $\to$ 25 components). The network depends on a small number of inter-regional links. Failure of these links would significantly degrade connectivity.
-
-\subsection{Fiedler Clustering}
-
-The Fiedler vector (eigenvector for $\lambda_2$) provides a principled way to partition the network into two groups:
+Interpretation:
 \begin{itemize}
-  \item Stations with positive Fiedler components form cluster A
-  \item Stations with negative Fiedler components form cluster B
-  \item This partition minimizes the number of cut edges
+  \item The network is already disconnected at baseline ($\lambda_2(L)=0$).
+  \item It is fragile: removing only 21 links causes fragmentation to jump from 12 to 25 components.
+  \item This supports the practical experience that a small number of corridor links carry a lot of structural importance.
 \end{itemize}
 
-Results saved to \texttt{results/clusters.csv}.
+\subsection{1\% Interval Removal Sweep (0\% to 50\%)}
 
-\section{Implementation: Code Structure}
+To make the analysis less "single-point" and more robust, I computed scenarios at every 1\% removal level from 1\% to 50\%.
 
-The analysis is implemented in modular C++17. Key components:
+\begin{table}[H]
+  \centering
+  \begin{tabular}{rrrrrr}
+    \toprule
+    removal \% & edges & components & isolated & cycle rank & $\lambda_1(A)$ \\
+    \midrule
+    0 & 210 & 12 & 9 & 55 & 4.716821 \\
+    5 & 200 & 20 & 11 & 53 & 4.713945 \\
+    10 & 189 & 25 & 12 & 47 & 4.488278 \\
+    15 & 179 & 29 & 17 & 41 & 4.080594 \\
+    20 & 168 & 34 & 21 & 35 & 3.746063 \\
+    25 & 158 & 37 & 23 & 28 & 3.726706 \\
+    30 & 147 & 48 & 30 & 28 & 3.726706 \\
+    35 & 137 & 58 & 37 & 28 & 3.726706 \\
+    40 & 126 & 69 & 46 & 28 & 3.726706 \\
+    45 & 116 & 79 & 58 & 28 & 3.726706 \\
+    50 & 105 & 89 & 69 & 27 & 3.724448 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Snapshot of full 1\% sweep. Complete data is in \texttt{results/metrics.csv}.}
+\end{table}
 
+What this says mathematically:
 \begin{itemize}
-  \item \textbf{Matrix.hpp / .cpp}: Dense matrix class with QR and Jacobi eigenvalue solvers
-  \item \textbf{RailNetwork.hpp / .cpp}: Graph data structure and spectral metric computations
-  \item \textbf{Analysis.hpp / .cpp}: High-level algorithms (component analysis, scenario testing, clustering)
-  \item \textbf{Outputs.hpp / .cpp}: CSV export and result formatting
-  \item \textbf{main.cpp}: Orchestration (under 50 lines; just calls high-level routines)
+  \item Components rise almost monotonically as edges are removed, which is expected when deleting high-impact links.
+  \item $\lambda_2(L)$ stays at zero for all scenarios because the baseline graph is already disconnected.
+  \item Cycle rank drops from 55 toward 27, so redundancy is being stripped away steadily.
 \end{itemize}
 
-\subsection{Jacobi Eigenvalue Method}
+I originally expected a very linear network with near-zero cycle behavior. The data says otherwise: there is significant local cyclic structure inside regional subgraphs (especially around major junction regions), even though the global network remains disconnected.
 
-The implementation uses the Jacobi method to compute eigenvalues of symmetric matrices (in particular, the Laplacian):
+\subsection{Component-by-Component Calculations (Disconnected Clusters)}
 
-\begin{lstlisting}
-// Repeatedly apply 2D rotations to zero off-diagonal entries
-// When off-diagonals are small, diagonal entries are eigenvalues
-for each iteration:
-  1. Find largest off-diagonal entry a[p][q]
-  2. Compute Givens rotation to zero a[p][q]
-  3. Apply rotation: a := P^T * a * P
-  4. Accumulate rotations in eigenvector matrix v
-When converged: diagonal of a = eigenvalues, columns of v = eigenvectors
-\end{lstlisting}
+To answer this directly, I now compute metrics on each disconnected cluster separately (not just on the whole graph). This removes the masking effect of global disconnection and lets each connected part have its own $\lambda_2$.
 
-This is numerically stable for symmetric matrices and converges quadratically.
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lrrrrr}
+    \toprule
+    component & stations & edges & cycle rank & $\lambda_2(L)$ & linked \\
+    \midrule
+    largest component & 154 & 208 & 55 & 0.131341 & yes \\
+    component A & 2 & 1 & 0 & 1.580000 & yes \\
+    component B & 2 & 1 & 0 & 1.580000 & yes \\
+    9 singleton components & 1 each & 0 & 0 & 0.000000 & no \\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-component spectral metrics from \texttt{results/component\_metrics.csv}.}
+\end{table}
 
-\section{Building and Running}
-
-\subsection{Prerequisites}
+Interpretation:
 \begin{itemize}
-  \item C++17 compiler (g++, clang, MSVC all work)
-  \item Standard library (no external dependencies)
+  \item The global graph is disconnected, but the largest connected cluster is itself robustly connected ($\lambda_2=0.131341 > 0$).
+  \item The two-node clusters are trivially connected pairs.
+  \item The singleton stations are isolated by definition, so their local connectivity is zero.
 \end{itemize}
 
-\subsection{Build}
+I also run this component-level calculation at every 1\% removal step (same 0\% to 50\% sweep), so component behaviour is tracked across all scenarios, not only baseline.
+
+\section{Plots and What They Mean}
+
+\subsection{Connectivity Comparison}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{results/fig_connectivity_comparison.png}
+  \caption{Comparison of components, isolated stations, and $\lambda_2$ across datasets.}
+\end{figure}
+
+This figure shows the jump in disconnected pieces after edge removal. The $\lambda_2$ bars stay at zero, confirming disconnection in both cases.
+
+\subsection{Scenario Impact}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{results/fig_scenario_impact.png}
+  \caption{Direct impact of removing top 10\% weighted edges.}
+\end{figure}
+
+This is the clearest fragility picture: components more than double. In practical terms, losing a relatively small set of key links breaks route continuity quickly.
+
+\subsection{Removal Sweep Curve (1\% Intervals)}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{results/fig_removal_sweep.png}
+  \caption{Metric trajectories as top-weighted edges are removed from 1\% to 50\%.}
+\end{figure}
+
+This plot shows the full trend, not just one scenario: fragmentation accelerates as removal passes about 25--30\%.
+
+\subsection{Fiedler Distribution}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{results/fig_fiedler_distribution.png}
+  \caption{Fiedler histogram plus zero/non-zero diagnostic.}
+\end{figure}
+
+The "one-bar" issue is real here, and it is mathematically meaningful: all entries are effectively zero in this run. Because $\lambda_2=0$ with multiplicity (disconnected graph), the classical Fiedler vector is not uniquely informative for a single global split. That is why I now include the zero/non-zero diagnostic panel to make this explicit instead of pretending it is a rich two-cluster signal.
+
+\subsection{Disconnected Cluster Breakdown}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{results/fig_component_breakdown.png}
+  \caption{Per-component station counts and internal edge/cycle structure.}
+\end{figure}
+
+This is the separated-line view of the network: each disconnected component is analyzed independently.
+
+\subsection{Largest Component Across 1\% Removals}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{results/fig_largest_component_sweep.png}
+  \caption{Largest connected component size, $\lambda_2$, and cycle rank across removal percentages.}
+\end{figure}
+
+This confirms the internal graph analysis is being rerun for every removal step.
+
+\section{Implementation Notes (C++ Learning Focus)}
+
+The codebase is modular C++17:
+\begin{itemize}
+  \item \texttt{Matrix}: matrix operations and Jacobi eigensolver
+  \item \texttt{RailNetwork}: graph construction and spectral metrics
+  \item \texttt{Analysis}: scenario testing and clustering routines
+  \item \texttt{Outputs}: CSV/report output formatting
+  \item \texttt{main.cpp}: thin orchestration layer
+\end{itemize}
+
+I am new to C++, so a lot of the engineering effort was learning safe patterns, fixing bugs, and validating numeric behavior. This was one of the most useful parts of the project from a computer science perspective.
+
+To show my own understanding clearly: the key conceptual step is not just "compute eigenvalues" but interpreting why they behave this way on this graph. Here, repeated zero eigenvalues are telling me the graph is disconnected into multiple components; removing edges then increases component count and reduces cycle rank in a way that matches the structure the formulas predict.
+
+\subsection{Jacobi Method (Briefly)}
 \begin{lstlisting}
-  make clean && make
+repeat until convergence:
+  pick largest off-diagonal entry a[p][q]
+  compute rotation to zero that entry
+  apply A <- P^T A P
+end
 \end{lstlisting}
 
-\subsection{Run}
+For symmetric matrices like the Laplacian, this gives stable eigenvalue/eigenvector computation and was a practical way to connect lecture content to code.
+
+\section{Reproducibility (Commands Rerun)}
+
+Code inspection links:
+\begin{itemize}
+  \item MA283 project repository: \url{https://github.com/semyonfox/ma283-linear-alg}
+  \item Data pipeline repository: \url{https://github.com/semyonfox/irish-rail-nabber}
+\end{itemize}
+
+All commands were rerun before generating this PDF:
 \begin{lstlisting}
-  # Full analysis with edge removal scenario
-  ./build/rail_analysis data/stations.csv data/edges.csv
-  
-  # Results saved to:
-  #  - results/clusters.csv (Fiedler clustering)
-  #  - results/metrics.csv (spectral metrics)
+make clean && make
+make test
+make run_tests
+./build/rail_analysis data/stations.csv data/edges.csv
+python3 scripts/plot_results.py
+tectonic REPORT.tex
 \end{lstlisting}
 
-\subsection{Test}
-\begin{lstlisting}
-  make test && make run_tests
-\end{lstlisting}
+Generated outputs:
+\begin{itemize}
+  \item \texttt{results/metrics.csv}
+  \item \texttt{results/component\_metrics.csv}
+  \item \texttt{results/clusters.csv}
+  \item \texttt{results/fig\_connectivity\_comparison.png}
+  \item \texttt{results/fig\_scenario\_impact.png}
+  \item \texttt{results/fig\_removal\_sweep.png}
+  \item \texttt{results/fig\_fiedler\_distribution.png}
+  \item \texttt{results/fig\_component\_breakdown.png}
+  \item \texttt{results/fig\_largest\_component\_sweep.png}
+  \item \texttt{REPORT.pdf} (single submission document)
+\end{itemize}
 
 \section{Conclusion}
 
-This project demonstrates that spectral methods are not abstract algebra—they are practical tools for understanding real networks.
+For me, this project was exactly the mix I wanted: commuter reality, curiosity about bottlenecks (especially Athenry-Galway single track), MA283 maths, and hands-on C++ learning.
 
-\textbf{Key takeaways:}
-\begin{enumerate}
-  \item The Irish rail network naturally clusters into 12 regions (verified by $\lambda_2(L) = 0$)
-  \item The network is fragile: removing 10\% of critical edges causes major fragmentation
-  \item Fiedler vectors reveal natural partitions without explicit clustering algorithms
-  \item Formulas like $c = n - \text{rank}(L)$ and $\beta = m - n + c$ transform graph intuition into precise algebra
-\end{enumerate}
-
-The Laplacian, eigenvalues, and eigenvectors are why matrix algebra matters. They give quantitative answers to qualitative questions.
-
-\appendix
-
-\section{Project Repository}
-
-Main project repository:
-\begin{quote}
-  \texttt{/home/semyon/code/university/ma283-linear-alg}
-\end{quote}
-
-Contents:
+The main takeaways are:
 \begin{itemize}
-  \item \texttt{src/}, \texttt{include/}: source code (modular, ~1100 lines total)
-  \item \texttt{tests/}: unit tests for Matrix and RailNetwork
-  \item \texttt{data/}: cleaned railway data (stations.csv, edges.csv)
-  \item \texttt{results/}: output files (clusters.csv, metrics.csv)
-  \item \texttt{Makefile}, \texttt{CMakeLists.txt}: build configuration
-  \item \texttt{README.md}: quick start guide
+  \item The Irish rail graph is not globally connected (12 components at baseline).
+  \item It is structurally fragile under targeted edge loss.
+  \item Spectral linear algebra gives direct, interpretable answers for transport networks.
 \end{itemize}
 
-\section{Data Pipeline Repository}
-
-Irish Rail Nabber (containerized data collection service):
-\begin{quote}
-  \texttt{/home/semyon/code/personal/irish-rail-nabber}
-  
-  Responsible for:
-  \begin{itemize}
-    \item Polling Irish Rail APIs 24/7
-    \item Building verified railway topology from OSM geometry
-    \item Assigning confidence scores based on train movement data
-    \item Exporting datasets at different quality thresholds
-  \end{itemize}
-  
-  The topology in this project (\texttt{data/stations.csv}, \texttt{data/edges.csv}) is extracted from Irish Rail Nabber's output.
-\end{quote}
+This made the mathematics feel alive, and honestly made me enjoy the module more.
 
 \end{document}

@@ -7,6 +7,7 @@
 
 void printMetrics(const DatasetMetrics& m) {
     std::cout << "\n[" << m.name << "]\n";
+    std::cout << "edge removal (%): " << m.removalPercent << "\n";
     std::cout << "stations: " << m.stations << "\n";
     std::cout << "edges: " << m.edges << "\n";
     std::cout << "isolated stations: " << m.isolated << "\n";
@@ -25,9 +26,34 @@ void writeMetricsCsv(const std::string& path, const std::vector<DatasetMetrics>&
         throw std::runtime_error("failed to open metrics output: " + path);
     }
 
-    out << "dataset,stations,edges,isolated_stations,rank_laplacian,components,cycle_rank,lambda1_adjacency,lambda2_laplacian,linked,has_loops\n";
+    out << "dataset,removal_percent,stations,edges,isolated_stations,rank_laplacian,components,cycle_rank,lambda1_adjacency,lambda2_laplacian,linked,has_loops\n";
     for (const auto& m : allMetrics) {
         out << m.name << ","
+            << m.removalPercent << ","
+            << m.stations << ","
+            << m.edges << ","
+            << m.isolated << ","
+            << m.rankL << ","
+            << m.components << ","
+            << m.cycleRank << ","
+            << std::fixed << std::setprecision(6) << m.lambda1Adj << ","
+            << std::fixed << std::setprecision(6) << m.lambda2Lap << ","
+            << (m.lambda2Lap > 1e-9 ? "yes" : "no") << ","
+            << (m.cycleRank > 0 ? "yes" : "no")
+            << "\n";
+    }
+}
+
+void writeComponentMetricsCsv(const std::string& path, const std::vector<DatasetMetrics>& componentMetrics) {
+    std::ofstream out(path);
+    if (!out.is_open()) {
+        throw std::runtime_error("failed to open component metrics output: " + path);
+    }
+
+    out << "component,removal_percent,stations,edges,isolated_stations,rank_laplacian,components,cycle_rank,lambda1_adjacency,lambda2_laplacian,linked,has_loops\n";
+    for (const auto& m : componentMetrics) {
+        out << m.name << ","
+            << m.removalPercent << ","
             << m.stations << ","
             << m.edges << ","
             << m.isolated << ","

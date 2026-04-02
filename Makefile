@@ -24,7 +24,7 @@ OBJECTS = $(SOURCES:%.cpp=$(BUILD_DIR)/%.o)
 TEST_SOURCES = $(TEST_DIR)/test_matrix.cpp $(SRC_DIR)/Matrix.cpp
 TEST_OBJECTS = $(TEST_SOURCES:%.cpp=$(BUILD_DIR)/%.o)
 
-TEST_RAIL_SOURCES = $(TEST_DIR)/test_rail_network.cpp $(SRC_DIR)/Matrix.cpp $(SRC_DIR)/RailNetwork.cpp
+TEST_RAIL_SOURCES = $(TEST_DIR)/test_rail_network.cpp $(SRC_DIR)/Matrix.cpp $(SRC_DIR)/RailNetwork.cpp $(SRC_DIR)/Analysis.cpp
 TEST_RAIL_OBJECTS = $(TEST_RAIL_SOURCES:%.cpp=$(BUILD_DIR)/%.o)
 
 # Default target
