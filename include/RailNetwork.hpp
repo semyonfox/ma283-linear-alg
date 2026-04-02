@@ -53,6 +53,7 @@ public:
     double leadingAdjacencyEigenvalue() const;
 
     const std::vector<Station>& getStations() const;
+    const std::vector<Edge>& getEdges() const;
     const Matrix& getAdjacency() const;
     const Matrix& getDegree() const;
     const Matrix& getLaplacian() const;

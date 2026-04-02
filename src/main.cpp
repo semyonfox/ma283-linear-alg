@@ -1,17 +1,22 @@
 #include "Analysis.hpp"
-#include "IO.hpp"
 #include "Outputs.hpp"
-
 #include "RailNetwork.hpp"
 
 #include <algorithm>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
+// Quick helper to check if a file exists
+static bool fileExists(const std::string& path) {
+    std::ifstream file(path);
+    return file.good();
+}
+
 int main(int argc, char** argv) {
-    std::cout << "=== Ireland Rail Linear Algebra Analysis ===\n";
+    std::cout << "=== Ireland Rail Linear Algebra Analysis ===\n\n";
 
     try {
         std::string stationsPath = "data/stations.csv";
@@ -34,32 +39,32 @@ int main(int argc, char** argv) {
                 throw std::runtime_error("missing edge input file: " + edgesPath);
             }
 
-            const std::vector<Edge> baseEdges = readEdgesCsv(edgesPath);
-
             IrelandRail baseline;
             baseline.loadStationsFromCSV(stationsPath);
-            baseline.loadEdges(baseEdges);
+            baseline.loadEdgesFromCSV(edgesPath);
             baseline.buildAdjacencyMatrix();
             baseline.buildLaplacian();
-            metrics.push_back(analyzeRail("service_graph_baseline", baseline));
+            metrics.push_back(analyzeRail("baseline", baseline));
 
-            const int removeCount = std::max(1, static_cast<int>(baseEdges.size() / 10));
-            const std::vector<Edge> scenarioEdges = removeTopWeightedEdges(baseEdges, removeCount);
+            // Scenario: remove top 10% of highest-confidence edges
+            std::vector<Edge> scenarioEdges = baseline.getEdges();
+            const int removeCount = std::max(1, static_cast<int>(scenarioEdges.size() / 10));
+            scenarioEdges = removeTopWeightedEdges(scenarioEdges, removeCount);
 
             IrelandRail scenario;
             scenario.loadStationsFromCSV(stationsPath);
             scenario.loadEdges(scenarioEdges);
             scenario.buildAdjacencyMatrix();
             scenario.buildLaplacian();
-            metrics.push_back(analyzeRail("service_graph_remove_top10pct", scenario));
+            metrics.push_back(analyzeRail("scenario_10pct_removed", scenario));
 
             for (const auto& metric : metrics) {
                 printMetrics(metric);
             }
 
-            writeClustersCsv("results/clusters.csv", "service_graph_baseline", baseline);
+            writeClustersCsv("results/clusters.csv", "baseline", baseline);
             writeMetricsCsv("results/metrics.csv", metrics);
-            std::cout << "\nWrote cluster assignments to results/clusters.csv\n";
+            std::cout << "Wrote cluster assignments to results/clusters.csv\n";
             std::cout << "Wrote dataset comparison metrics to results/metrics.csv\n";
             return 0;
         }

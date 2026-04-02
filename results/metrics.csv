@@ -1,3 +1,3 @@
 dataset,stations,edges,isolated_stations,rank_laplacian,components,cycle_rank,lambda1_adjacency,lambda2_laplacian,linked,has_loops
-service_graph_baseline,167,210,9,155,12,55,4.716821,0.000000,no,yes
-service_graph_remove_top10pct,167,189,12,142,25,47,4.488278,0.000000,no,yes
+baseline,167,210,9,155,12,55,4.716821,0.000000,no,yes
+scenario_10pct_removed,167,189,12,142,25,47,4.488278,0.000000,no,yes

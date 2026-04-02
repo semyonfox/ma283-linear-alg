@@ -210,6 +210,11 @@ std::vector<double> Matrix::symmetricEigenvaluesJacobi(int maxIterations, double
 }
 
 std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetricEigenDecompositionJacobi(int maxIterations, double tol) const {
+    // Jacobi eigenvalue method for symmetric matrices.
+    // Goal: find eigenvalues λ and eigenvectors v such that M*v = λ*v
+    // Method: iteratively apply 2D rotations to zero out off-diagonal entries.
+    // When off-diagonal entries are nearly zero, diagonal entries are the eigenvalues.
+    
     if (rows != cols) {
         throw std::invalid_argument("symmetricEigenvaluesJacobi requires a square matrix");
     }
@@ -219,13 +224,15 @@ std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetr
         return {{}, {}};
     }
 
+    // Work on a copy of the matrix; accumulate rotations in v
     std::vector<std::vector<double>> a = data;
     std::vector<std::vector<double>> v(n, std::vector<double>(n, 0.0));
     for (int i = 0; i < n; ++i) {
-        v[i][i] = 1.0;
+        v[i][i] = 1.0;  // v starts as identity
     }
 
     for (int iter = 0; iter < maxIterations; ++iter) {
+        // Find the largest off-diagonal entry a[p][q]
         int p = 0;
         int q = 1;
         double maxOffDiag = 0.0;
@@ -241,10 +248,12 @@ std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetr
             }
         }
 
+        // If all off-diagonal entries are small, we have converged
         if (maxOffDiag < tol) {
             break;
         }
 
+        // Compute a Givens rotation to zero out a[p][q]
         const double app = a[p][p];
         const double aqq = a[q][q];
         const double apq = a[p][q];
@@ -255,6 +264,7 @@ std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetr
         const double c = 1.0 / std::sqrt(1.0 + t * t);
         const double s = t * c;
 
+        // Apply rotation: zero out a[p][q] and a[q][p]
         for (int k = 0; k < n; ++k) {
             if (k == p || k == q) {
                 continue;
@@ -270,6 +280,7 @@ std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetr
             a[q][k] = a[k][q];
         }
 
+        // Update diagonal blocks
         const double newApp = c * c * app - 2.0 * s * c * apq + s * s * aqq;
         const double newAqq = s * s * app + 2.0 * s * c * apq + c * c * aqq;
 
@@ -278,6 +289,7 @@ std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetr
         a[p][q] = 0.0;
         a[q][p] = 0.0;
 
+        // Accumulate the rotation into v
         for (int k = 0; k < n; ++k) {
             const double vip = v[k][p];
             const double viq = v[k][q];
@@ -286,11 +298,13 @@ std::pair<std::vector<double>, std::vector<std::vector<double>>> Matrix::symmetr
         }
     }
 
+    // Extract eigenvalues (diagonal of a) and eigenvectors (columns of v)
     std::vector<std::pair<double, int>> eigIdx;
     eigIdx.reserve(n);
     for (int i = 0; i < n; ++i) {
         eigIdx.push_back({a[i][i], i});
     }
+    // Sort eigenvalues from smallest to largest
     std::sort(eigIdx.begin(), eigIdx.end(), [](const auto& lhs, const auto& rhs) {
         return lhs.first < rhs.first;
     });

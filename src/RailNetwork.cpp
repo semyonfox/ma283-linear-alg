@@ -267,6 +267,10 @@ int IrelandRail::isolatedStationCount(double eps) const {
 }
 
 int IrelandRail::componentCount() const {
+    // Number of connected components = n - rank(L)
+    // where n = number of stations and rank(L) = rank of Laplacian
+    // Key fact: each disconnected piece adds one to n - rank(L)
+    // E.g., if rank(L) = 155 and n = 167, then 167 - 155 = 12 components
     const int n = getNetworkSize();
     if (n == 0) {
         return 0;
@@ -276,6 +280,10 @@ int IrelandRail::componentCount() const {
 }
 
 int IrelandRail::cycleRank() const {
+    // Cycle rank β = m - n + c (Betti number)
+    // m = number of edges, n = number of stations, c = number of components
+    // Measures internal redundancy: how many independent loops exist?
+    // For a tree (no loops): β = 0. For each extra edge, β increases by 1.
     const int n = getNetworkSize();
     if (n == 0) {
         return 0;
@@ -286,6 +294,12 @@ int IrelandRail::cycleRank() const {
 }
 
 double IrelandRail::algebraicConnectivity(double eps) const {
+    // Algebraic connectivity λ₂ = second smallest eigenvalue of Laplacian L
+    // Interpretation:
+    //   λ₂ = 0  → graph is disconnected (has multiple components)
+    //   λ₂ > 0  → graph is connected (all vertices reach each other)
+    // λ₂ also measures how "robustly connected" a graph is:
+    //   larger λ₂ means harder to disconnect by removing edges
     const int n = getNetworkSize();
     if (n < 2) {
         return 0.0;
@@ -304,6 +318,10 @@ double IrelandRail::algebraicConnectivity(double eps) const {
 }
 
 std::vector<double> IrelandRail::fiedlerVector(double eps) const {
+    // Fiedler vector = eigenvector corresponding to λ₂
+    // Property: the sign of each Fiedler component indicates cluster membership.
+    // Positive-valued stations cluster together, negative-valued stations cluster together.
+    // This gives a natural 2-way partition of the graph that minimizes edge cuts.
     const int n = getNetworkSize();
     if (n < 2) {
         return std::vector<double>(n, 0.0);
@@ -342,6 +360,10 @@ double IrelandRail::leadingAdjacencyEigenvalue() const {
 
 const std::vector<Station>& IrelandRail::getStations() const {
     return stations;
+}
+
+const std::vector<Edge>& IrelandRail::getEdges() const {
+    return edges;
 }
 
 const Matrix& IrelandRail::getAdjacency() const {

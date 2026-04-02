@@ -1,168 +1,168 @@
 dataset,station_id,station_name,fiedler_value,cluster
-service_graph_baseline,1,Belfast,0.00000000,1
-service_graph_baseline,2,Lisburn,0.00000000,1
-service_graph_baseline,3,Lurgan,0.00000000,1
-service_graph_baseline,4,Portadown,0.00000000,1
-service_graph_baseline,5,Sligo,0.00000000,1
-service_graph_baseline,6,Newry,0.00000000,1
-service_graph_baseline,7,Collooney,0.00000000,1
-service_graph_baseline,8,Ballina,0.00000000,1
-service_graph_baseline,9,Ballymote,0.00000000,1
-service_graph_baseline,10,Dundalk,0.00000000,1
-service_graph_baseline,11,Foxford,0.00000000,1
-service_graph_baseline,12,Boyle,0.00000000,1
-service_graph_baseline,13,Carrick on Shannon,0.00000000,1
-service_graph_baseline,14,Dromod,0.00000000,1
-service_graph_baseline,15,Castlebar,0.00000000,1
-service_graph_baseline,16,Manulla Junction,0.00000000,1
-service_graph_baseline,17,Westport,0.00000000,1
-service_graph_baseline,18,Ballyhaunis,0.00000000,1
-service_graph_baseline,19,Castlerea,0.00000000,1
-service_graph_baseline,20,Longford,0.00000000,1
-service_graph_baseline,21,Claremorris,0.00000000,1
-service_graph_baseline,22,Drogheda,0.00000000,1
-service_graph_baseline,23,Edgeworthstown,0.00000000,1
-service_graph_baseline,24,Laytown,0.00000000,1
-service_graph_baseline,25,Gormanston,0.00000000,1
-service_graph_baseline,26,Roscommon,0.00000000,1
-service_graph_baseline,27,Balbriggan,0.00000000,1
-service_graph_baseline,28,Skerries,0.00000000,1
-service_graph_baseline,29,Mullingar,0.00000000,1
-service_graph_baseline,30,Rush and Lusk,0.00000000,1
-service_graph_baseline,31,Donabate,0.00000000,1
-service_graph_baseline,32,Malahide,0.00000000,1
-service_graph_baseline,33,M3 Parkway,0.00000000,1
-service_graph_baseline,34,Athlone,0.00000000,1
-service_graph_baseline,35,Dunboyne,0.00000000,1
-service_graph_baseline,36,Portmarnock,0.00000000,1
-service_graph_baseline,37,Enfield,0.00000000,1
-service_graph_baseline,38,Kilcock,0.00000000,1
-service_graph_baseline,39,Clongriffin,0.00000000,1
-service_graph_baseline,40,Sutton,0.00000000,1
-service_graph_baseline,41,Bayside,0.00000000,1
-service_graph_baseline,42,Howth Junction,0.00000000,1
-service_graph_baseline,43,Howth,0.00000000,1
-service_graph_baseline,44,Kilbarrack,0.00000000,1
-service_graph_baseline,45,Hansfield,0.00000000,1
-service_graph_baseline,46,Clonsilla,0.00000000,1
-service_graph_baseline,47,Castleknock,0.00000000,1
-service_graph_baseline,48,Raheny,0.00000000,1
-service_graph_baseline,49,Harmonstown,0.00000000,1
-service_graph_baseline,50,Maynooth,0.00000000,1
-service_graph_baseline,51,Navan Road Parkway,0.00000000,1
-service_graph_baseline,52,Coolmine,0.00000000,1
-service_graph_baseline,53,Ashtown,0.00000000,1
-service_graph_baseline,54,Pelletstown,0.00000000,1
-service_graph_baseline,55,Leixlip (Confey),0.00000000,1
-service_graph_baseline,56,Killester,0.00000000,1
-service_graph_baseline,57,Broombridge,0.00000000,1
-service_graph_baseline,58,Leixlip (Louisa Bridge),0.00000000,1
-service_graph_baseline,59,Drumcondra,0.00000000,1
-service_graph_baseline,60,Clontarf Road,0.00000000,1
-service_graph_baseline,61,Dublin Connolly,0.00000000,1
-service_graph_baseline,62,Docklands,0.00000000,1
-service_graph_baseline,63,Tara Street,0.00000000,1
-service_graph_baseline,64,Dublin Heuston,0.00000000,1
-service_graph_baseline,65,Dublin Pearse,0.00000000,1
-service_graph_baseline,66,Woodlawn,0.00000000,1
-service_graph_baseline,67,Grand Canal Dock,0.00000000,1
-service_graph_baseline,68,Clara,0.00000000,1
-service_graph_baseline,69,Ballinasloe,0.00000000,1
-service_graph_baseline,70,Adamstown,0.00000000,1
-service_graph_baseline,71,Adamstown,0.00000000,1
-service_graph_baseline,72,Adamstown,0.00000000,1
-service_graph_baseline,73,Lansdowne Road,0.00000000,1
-service_graph_baseline,74,Kishoge,0.00000000,1
-service_graph_baseline,75,Kishoge,0.00000000,1
-service_graph_baseline,76,Kishoge,0.00000000,1
-service_graph_baseline,77,Park West and Cherry Orchard,0.00000000,1
-service_graph_baseline,78,PARK WEST,0.00000000,1
-service_graph_baseline,79,Park West and Cherry Orchard,0.00000000,1
-service_graph_baseline,80,Clondalkin,0.00000000,1
-service_graph_baseline,81,Clondalkin,0.00000000,1
-service_graph_baseline,82,Clondalkin,0.00000000,1
-service_graph_baseline,83,Sandymount,0.00000000,1
-service_graph_baseline,84,Hazelhatch,0.00000000,1
-service_graph_baseline,85,Hazelhatch,0.00000000,1
-service_graph_baseline,86,Hazelhatch,0.00000000,1
-service_graph_baseline,87,Attymon,0.00000000,1
-service_graph_baseline,88,Sydney Parade,0.00000000,1
-service_graph_baseline,89,Booterstown,0.00000000,1
-service_graph_baseline,90,Blackrock,0.00000000,1
-service_graph_baseline,91,Athenry,0.00000000,1
-service_graph_baseline,92,Seapoint,0.00000000,1
-service_graph_baseline,93,Salthill and Monkstown,0.00000000,1
-service_graph_baseline,94,Dun Laoghaire,0.00000000,1
-service_graph_baseline,95,Sandycove,0.00000000,1
-service_graph_baseline,96,Glenageary,0.00000000,1
-service_graph_baseline,97,Dalkey,0.00000000,1
-service_graph_baseline,98,Oranmore,0.00000000,1
-service_graph_baseline,99,Galway,0.00000000,1
-service_graph_baseline,100,Tullamore,0.00000000,1
-service_graph_baseline,101,Killiney,0.00000000,1
-service_graph_baseline,102,Sallins,0.00000000,1
-service_graph_baseline,103,Shankill,0.00000000,1
-service_graph_baseline,104,Craughwell,0.00000000,1
-service_graph_baseline,105,Woodbrook,0.00000000,1
-service_graph_baseline,106,Bray,0.00000000,1
-service_graph_baseline,107,Newbridge,0.00000000,1
-service_graph_baseline,108,Curragh,0.00000000,1
-service_graph_baseline,109,Kildare,0.00000000,1
-service_graph_baseline,110,Ardrahan,0.00000000,1
-service_graph_baseline,111,Portarlington,0.00000000,1
-service_graph_baseline,112,Monasterevin,0.00000000,1
-service_graph_baseline,113,Greystones,0.00000000,1
-service_graph_baseline,114,Kilcoole,0.00000000,1
-service_graph_baseline,115,Gort,0.00000000,1
-service_graph_baseline,116,Portlaoise,0.00000000,1
-service_graph_baseline,117,Athy,0.00000000,1
-service_graph_baseline,118,Wicklow,0.00000000,1
-service_graph_baseline,119,Roscrea,0.00000000,1
-service_graph_baseline,120,Cloughjordan,0.00000000,1
-service_graph_baseline,121,Rathdrum,0.00000000,1
-service_graph_baseline,122,Ballybrophy,0.00000000,1
-service_graph_baseline,123,Nenagh,0.00000000,1
-service_graph_baseline,124,Carlow,0.00000000,1
-service_graph_baseline,125,Ennis,0.00000000,1
-service_graph_baseline,126,Arklow,0.00000000,1
-service_graph_baseline,127,Templemore,0.00000000,1
-service_graph_baseline,128,Birdhill,0.00000000,1
-service_graph_baseline,129,Sixmilebridge,0.00000000,1
-service_graph_baseline,130,Castleconnell,0.00000000,1
-service_graph_baseline,131,Muine Bheag,0.00000000,1
-service_graph_baseline,132,Thurles,0.00000000,1
-service_graph_baseline,133,Gorey,0.00000000,1
-service_graph_baseline,134,Limerick,0.00000000,1
-service_graph_baseline,135,Kilkenny,0.00000000,1
-service_graph_baseline,136,Thomastown,0.00000000,1
-service_graph_baseline,137,Enniscorthy,0.00000000,1
-service_graph_baseline,138,Limerick Junction,0.00000000,1
-service_graph_baseline,139,Tipperary,0.00000000,1
-service_graph_baseline,140,Cahir,0.00000000,1
-service_graph_baseline,141,Clonmel,0.00000000,1
-service_graph_baseline,142,Carrick on Suir,0.00000000,1
-service_graph_baseline,143,Charleville,0.00000000,1
-service_graph_baseline,144,Wexford,0.00000000,1
-service_graph_baseline,145,Campile,0.00000000,1
-service_graph_baseline,146,Ballycullane,0.00000000,1
-service_graph_baseline,147,Rosslare Strand,0.00000000,1
-service_graph_baseline,148,Tralee,0.00000000,1
-service_graph_baseline,149,Wellingtonbridge,0.00000000,1
-service_graph_baseline,150,Waterford,0.00000000,1
-service_graph_baseline,151,Rosslare Europort,0.00000000,1
-service_graph_baseline,152,Bridgetown,0.00000000,1
-service_graph_baseline,153,Farranfore,0.00000000,1
-service_graph_baseline,154,Mallow,0.00000000,1
-service_graph_baseline,155,Banteer,0.00000000,1
-service_graph_baseline,156,Rathmore,0.00000000,1
-service_graph_baseline,157,Millstreet,0.00000000,1
-service_graph_baseline,158,Killarney,0.00000000,1
-service_graph_baseline,159,Midleton,0.00000000,1
-service_graph_baseline,160,Carrigtwohill,0.00000000,1
-service_graph_baseline,161,Glounthaune,0.00000000,1
-service_graph_baseline,162,LittleIsland,0.00000000,1
-service_graph_baseline,163,Cork,0.00000000,1
-service_graph_baseline,164,Fota,0.00000000,1
-service_graph_baseline,165,Carrigaloe,0.00000000,1
-service_graph_baseline,166,Rushbrooke,0.00000000,1
-service_graph_baseline,167,Cobh,0.00000000,1
+baseline,1,Belfast,0.00000000,1
+baseline,2,Lisburn,0.00000000,1
+baseline,3,Lurgan,0.00000000,1
+baseline,4,Portadown,0.00000000,1
+baseline,5,Sligo,0.00000000,1
+baseline,6,Newry,0.00000000,1
+baseline,7,Collooney,0.00000000,1
+baseline,8,Ballina,0.00000000,1
+baseline,9,Ballymote,0.00000000,1
+baseline,10,Dundalk,0.00000000,1
+baseline,11,Foxford,0.00000000,1
+baseline,12,Boyle,0.00000000,1
+baseline,13,Carrick on Shannon,0.00000000,1
+baseline,14,Dromod,0.00000000,1
+baseline,15,Castlebar,0.00000000,1
+baseline,16,Manulla Junction,0.00000000,1
+baseline,17,Westport,0.00000000,1
+baseline,18,Ballyhaunis,0.00000000,1
+baseline,19,Castlerea,0.00000000,1
+baseline,20,Longford,0.00000000,1
+baseline,21,Claremorris,0.00000000,1
+baseline,22,Drogheda,0.00000000,1
+baseline,23,Edgeworthstown,0.00000000,1
+baseline,24,Laytown,0.00000000,1
+baseline,25,Gormanston,0.00000000,1
+baseline,26,Roscommon,0.00000000,1
+baseline,27,Balbriggan,0.00000000,1
+baseline,28,Skerries,0.00000000,1
+baseline,29,Mullingar,0.00000000,1
+baseline,30,Rush and Lusk,0.00000000,1
+baseline,31,Donabate,0.00000000,1
+baseline,32,Malahide,0.00000000,1
+baseline,33,M3 Parkway,0.00000000,1
+baseline,34,Athlone,0.00000000,1
+baseline,35,Dunboyne,0.00000000,1
+baseline,36,Portmarnock,0.00000000,1
+baseline,37,Enfield,0.00000000,1
+baseline,38,Kilcock,0.00000000,1
+baseline,39,Clongriffin,0.00000000,1
+baseline,40,Sutton,0.00000000,1
+baseline,41,Bayside,0.00000000,1
+baseline,42,Howth Junction,0.00000000,1
+baseline,43,Howth,0.00000000,1
+baseline,44,Kilbarrack,0.00000000,1
+baseline,45,Hansfield,0.00000000,1
+baseline,46,Clonsilla,0.00000000,1
+baseline,47,Castleknock,0.00000000,1
+baseline,48,Raheny,0.00000000,1
+baseline,49,Harmonstown,0.00000000,1
+baseline,50,Maynooth,0.00000000,1
+baseline,51,Navan Road Parkway,0.00000000,1
+baseline,52,Coolmine,0.00000000,1
+baseline,53,Ashtown,0.00000000,1
+baseline,54,Pelletstown,0.00000000,1
+baseline,55,Leixlip (Confey),0.00000000,1
+baseline,56,Killester,0.00000000,1
+baseline,57,Broombridge,0.00000000,1
+baseline,58,Leixlip (Louisa Bridge),0.00000000,1
+baseline,59,Drumcondra,0.00000000,1
+baseline,60,Clontarf Road,0.00000000,1
+baseline,61,Dublin Connolly,0.00000000,1
+baseline,62,Docklands,0.00000000,1
+baseline,63,Tara Street,0.00000000,1
+baseline,64,Dublin Heuston,0.00000000,1
+baseline,65,Dublin Pearse,0.00000000,1
+baseline,66,Woodlawn,0.00000000,1
+baseline,67,Grand Canal Dock,0.00000000,1
+baseline,68,Clara,0.00000000,1
+baseline,69,Ballinasloe,0.00000000,1
+baseline,70,Adamstown,0.00000000,1
+baseline,71,Adamstown,0.00000000,1
+baseline,72,Adamstown,0.00000000,1
+baseline,73,Lansdowne Road,0.00000000,1
+baseline,74,Kishoge,0.00000000,1
+baseline,75,Kishoge,0.00000000,1
+baseline,76,Kishoge,0.00000000,1
+baseline,77,Park West and Cherry Orchard,0.00000000,1
+baseline,78,PARK WEST,0.00000000,1
+baseline,79,Park West and Cherry Orchard,0.00000000,1
+baseline,80,Clondalkin,0.00000000,1
+baseline,81,Clondalkin,0.00000000,1
+baseline,82,Clondalkin,0.00000000,1
+baseline,83,Sandymount,0.00000000,1
+baseline,84,Hazelhatch,0.00000000,1
+baseline,85,Hazelhatch,0.00000000,1
+baseline,86,Hazelhatch,0.00000000,1
+baseline,87,Attymon,0.00000000,1
+baseline,88,Sydney Parade,0.00000000,1
+baseline,89,Booterstown,0.00000000,1
+baseline,90,Blackrock,0.00000000,1
+baseline,91,Athenry,0.00000000,1
+baseline,92,Seapoint,0.00000000,1
+baseline,93,Salthill and Monkstown,0.00000000,1
+baseline,94,Dun Laoghaire,0.00000000,1
+baseline,95,Sandycove,0.00000000,1
+baseline,96,Glenageary,0.00000000,1
+baseline,97,Dalkey,0.00000000,1
+baseline,98,Oranmore,0.00000000,1
+baseline,99,Galway,0.00000000,1
+baseline,100,Tullamore,0.00000000,1
+baseline,101,Killiney,0.00000000,1
+baseline,102,Sallins,0.00000000,1
+baseline,103,Shankill,0.00000000,1
+baseline,104,Craughwell,0.00000000,1
+baseline,105,Woodbrook,0.00000000,1
+baseline,106,Bray,0.00000000,1
+baseline,107,Newbridge,0.00000000,1
+baseline,108,Curragh,0.00000000,1
+baseline,109,Kildare,0.00000000,1
+baseline,110,Ardrahan,0.00000000,1
+baseline,111,Portarlington,0.00000000,1
+baseline,112,Monasterevin,0.00000000,1
+baseline,113,Greystones,0.00000000,1
+baseline,114,Kilcoole,0.00000000,1
+baseline,115,Gort,0.00000000,1
+baseline,116,Portlaoise,0.00000000,1
+baseline,117,Athy,0.00000000,1
+baseline,118,Wicklow,0.00000000,1
+baseline,119,Roscrea,0.00000000,1
+baseline,120,Cloughjordan,0.00000000,1
+baseline,121,Rathdrum,0.00000000,1
+baseline,122,Ballybrophy,0.00000000,1
+baseline,123,Nenagh,0.00000000,1
+baseline,124,Carlow,0.00000000,1
+baseline,125,Ennis,0.00000000,1
+baseline,126,Arklow,0.00000000,1
+baseline,127,Templemore,0.00000000,1
+baseline,128,Birdhill,0.00000000,1
+baseline,129,Sixmilebridge,0.00000000,1
+baseline,130,Castleconnell,0.00000000,1
+baseline,131,Muine Bheag,0.00000000,1
+baseline,132,Thurles,0.00000000,1
+baseline,133,Gorey,0.00000000,1
+baseline,134,Limerick,0.00000000,1
+baseline,135,Kilkenny,0.00000000,1
+baseline,136,Thomastown,0.00000000,1
+baseline,137,Enniscorthy,0.00000000,1
+baseline,138,Limerick Junction,0.00000000,1
+baseline,139,Tipperary,0.00000000,1
+baseline,140,Cahir,0.00000000,1
+baseline,141,Clonmel,0.00000000,1
+baseline,142,Carrick on Suir,0.00000000,1
+baseline,143,Charleville,0.00000000,1
+baseline,144,Wexford,0.00000000,1
+baseline,145,Campile,0.00000000,1
+baseline,146,Ballycullane,0.00000000,1
+baseline,147,Rosslare Strand,0.00000000,1
+baseline,148,Tralee,0.00000000,1
+baseline,149,Wellingtonbridge,0.00000000,1
+baseline,150,Waterford,0.00000000,1
+baseline,151,Rosslare Europort,0.00000000,1
+baseline,152,Bridgetown,0.00000000,1
+baseline,153,Farranfore,0.00000000,1
+baseline,154,Mallow,0.00000000,1
+baseline,155,Banteer,0.00000000,1
+baseline,156,Rathmore,0.00000000,1
+baseline,157,Millstreet,0.00000000,1
+baseline,158,Killarney,0.00000000,1
+baseline,159,Midleton,0.00000000,1
+baseline,160,Carrigtwohill,0.00000000,1
+baseline,161,Glounthaune,0.00000000,1
+baseline,162,LittleIsland,0.00000000,1
+baseline,163,Cork,0.00000000,1
+baseline,164,Fota,0.00000000,1
+baseline,165,Carrigaloe,0.00000000,1
+baseline,166,Rushbrooke,0.00000000,1
+baseline,167,Cobh,0.00000000,1
